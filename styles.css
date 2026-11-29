@@ -172,12 +172,13 @@ kbd {
 }
 .brand-title { font-family: var(--font-title); font-size: clamp(19px, 0.9rem + 0.5vw, 24px); font-weight: 700; letter-spacing: 0.01em; }
 .brand-sub {
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  padding: 0.28em 0.7em;
-  border: 1.5px solid var(--teal);
-  border-radius: 999px;
+  font-size: clamp(19px, 0.9rem + 0.5vw, 24px); /* same size as the title */
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  padding: 0.1em 0.42em 0.14em;
+  border-radius: 8px;
+  background: var(--teal);
+  color: var(--ink-deep); /* 5:1 on teal */
 }
 
 .view-nav ul {

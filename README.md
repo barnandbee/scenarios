@@ -136,4 +136,4 @@ Then open http://localhost:8000.
 
 ---
 
-Barnaby Mollett · [futurereferenced.com](https://futurereferenced.com)
+Barnaby Mollett · [futurereferenced.com](https://futurereferenced.com) · [LinkedIn](https://www.linkedin.com/in/bmollett/)
