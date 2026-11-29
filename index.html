@@ -4,11 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Spoilt for Choice: scenarios</title>
-  <meta name="description" content="Scenario randomiser for the Spoilt for Choice workshop on AI and career decision-making, NAGCAS 2026.">
+  <meta name="description" content="Scenarios for the Spoilt for Choice workshop on AI and career decision-making. Choose a scenario, discuss it with your group and keep your notes.">
   <meta name="theme-color" content="#495968">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='12' width='56' height='40' rx='7' fill='%2380CBC4'/%3E%3Crect x='40' y='18' width='14' height='16' rx='2' fill='%23FFD679'/%3E%3Cpath d='M12 26h20M12 34h20M12 42h13' stroke='%23495968' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="fonts/josefin-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/raleway-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -24,26 +28,22 @@
     <nav class="view-nav" aria-label="Views">
       <ul>
         <li><a href="#draw" data-view-link="draw">Draw</a></li>
-        <li><a href="#groups" data-view-link="groups">Groups</a></li>
         <li><a href="#browse" data-view-link="browse">Browse all</a></li>
+        <li><a href="#groups" data-view-link="groups">Groups</a></li>
       </ul>
     </nav>
 
     <div class="header-tools">
-      <div class="timer" id="timer" role="group" aria-label="6-minute discussion timer">
-        <span class="timer-time" id="timer-time" role="timer" aria-atomic="true">6:00</span>
+      <div class="timer" id="timer" role="group" aria-label="10-minute discussion timer">
+        <span class="timer-time" id="timer-time" role="timer" aria-atomic="true">10:00</span>
         <button type="button" class="icon-btn" id="timer-toggle" aria-label="Start timer" title="Start timer (T)">
           <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
           <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
         </button>
-        <button type="button" class="icon-btn" id="timer-reset" aria-label="Reset timer to 6 minutes" title="Reset timer">
+        <button type="button" class="icon-btn" id="timer-reset" aria-label="Reset timer to 10 minutes" title="Reset timer">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       </div>
-      <button type="button" class="tool-btn" id="print-btn" title="Print scenario slips">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 9V3.5h10V9M7 17.5H4.5v-7A1.5 1.5 0 0 1 6 9h12a1.5 1.5 0 0 1 1.5 1.5v7H17M7 14h10v6.5H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-        <span class="tool-label">Print slips</span>
-      </button>
       <button type="button" class="tool-btn" id="fullscreen-btn" title="Full screen (F)">
         <svg class="icon icon-enter-fs" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <svg class="icon icon-exit-fs" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -56,31 +56,64 @@
 
     <!-- Draw view -->
     <section class="view" id="view-draw" data-view="draw" aria-labelledby="draw-heading">
-      <h1 id="draw-heading" class="visually-hidden" tabindex="-1">Draw a scenario</h1>
+      <h1 id="draw-heading" class="visually-hidden" tabindex="-1">Your scenario</h1>
       <div class="toolbar">
         <div class="toolbar-main">
           <button type="button" class="btn btn-primary btn-draw" id="draw-btn" disabled>Draw a scenario</button>
-          <p class="hint" aria-hidden="true"><kbd>Space</kbd> to draw &middot; <kbd>F</kbd> full screen</p>
+          <button type="button" class="btn btn-quiet add-own-btn" data-add-own>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+            Add your own
+          </button>
+          <p class="hint" aria-hidden="true"><kbd>Space</kbd> to draw</p>
         </div>
         <div class="toolbar-side">
           <p class="progress" id="draw-progress">Loading scenarios&hellip;</p>
-          <button type="button" class="btn btn-quiet" id="reset-btn" disabled>Reset</button>
+          <button type="button" class="btn btn-quiet" id="reset-btn" title="Clear the list of drawn scenarios (your notes are kept)" disabled>Reset</button>
           <div class="filter-slot"></div>
         </div>
       </div>
       <div class="filter-panel-slot"></div>
       <div class="stage" id="draw-stage">
         <div class="empty-state" id="draw-empty">
-          <h2 class="empty-title">Ready when you are</h2>
-          <p>Press <strong>Draw a scenario</strong> or the space bar to pick one at random.</p>
-          <p class="empty-small">No repeats until every scenario has been drawn.</p>
+          <h2 class="empty-title">Choose your scenario</h2>
+          <p>Draw one at random, pick one from the full list, or add your own anonymised example from your practice.</p>
+          <p class="empty-small">Then discuss the three prompts with your group and make notes as you go. You have about 10 minutes, and you can download your notes as a PDF at the end.</p>
+          <div class="empty-actions">
+            <button type="button" class="btn btn-primary" data-draw>Draw a scenario</button>
+            <a class="btn btn-quiet" href="#browse">Browse all</a>
+            <button type="button" class="btn btn-quiet" data-add-own>Add your own</button>
+          </div>
         </div>
       </div>
+    </section>
+
+    <!-- Browse all -->
+    <section class="view" id="view-browse" data-view="browse" aria-labelledby="browse-heading" hidden>
+      <div class="toolbar">
+        <div class="toolbar-main">
+          <h1 id="browse-heading" class="view-title" tabindex="-1">All scenarios</h1>
+          <p class="progress" id="browse-count"></p>
+        </div>
+        <div class="toolbar-side">
+          <button type="button" class="btn btn-quiet" data-add-own>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+            Add your own
+          </button>
+          <button type="button" class="btn btn-quiet print-btn" id="print-btn" title="Print scenario slips: four per A4 page">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 9V3.5h10V9M7 17.5H4.5v-7A1.5 1.5 0 0 1 6 9h12a1.5 1.5 0 0 1 1.5 1.5v7H17M7 14h10v6.5H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            Print slips
+          </button>
+          <div class="filter-slot"></div>
+        </div>
+      </div>
+      <div class="filter-panel-slot"></div>
+      <div id="browse-list" class="browse-list"></div>
     </section>
 
     <!-- Group mode -->
     <section class="view" id="view-groups" data-view="groups" aria-labelledby="groups-heading" hidden>
       <h1 id="groups-heading" class="visually-hidden" tabindex="-1">Group mode</h1>
+      <p class="groups-intro">This is only used if the facilitator has allocated group numbers. Otherwise, you get to <a href="#browse">choose your own adventure/scenario</a>!</p>
       <div class="toolbar">
         <form class="toolbar-main deal-form" id="deal-form" novalidate>
           <label class="deal-label" for="group-count">Groups</label>
@@ -104,30 +137,15 @@
       <ol class="group-grid" id="group-grid"></ol>
       <div class="empty-state" id="groups-empty">
         <h2 class="empty-title">One scenario per group</h2>
-        <p>Choose how many groups you have and press <strong>Deal scenarios</strong>. Each group gets a different scenario.</p>
-        <p class="empty-small">Click a card to enlarge it. Copy the link to share the whole deal.</p>
+        <p>Choose how many groups there are and press <strong>Deal scenarios</strong>. Each group gets a different scenario.</p>
+        <p class="empty-small">Click a card to enlarge it, then <strong>Work on this scenario</strong> to make notes.</p>
       </div>
-    </section>
-
-    <!-- Browse all -->
-    <section class="view" id="view-browse" data-view="browse" aria-labelledby="browse-heading" hidden>
-      <div class="toolbar">
-        <div class="toolbar-main">
-          <h1 id="browse-heading" class="view-title" tabindex="-1">All scenarios</h1>
-          <p class="progress" id="browse-count"></p>
-        </div>
-        <div class="toolbar-side">
-          <div class="filter-slot"></div>
-        </div>
-      </div>
-      <div class="filter-panel-slot"></div>
-      <div id="browse-list" class="browse-list"></div>
     </section>
 
   </main>
 
   <footer class="site-footer">
-    <p>NAGCAS 2026 &middot; Barnaby Mollett &middot; <a href="https://futurereferenced.com">futurereferenced.com</a></p>
+    <p>Barnaby Mollett &middot; <a href="https://futurereferenced.com">futurereferenced.com</a></p>
   </footer>
 
   <!-- Shared filter controls: moved into the active view by app.js -->
@@ -140,6 +158,7 @@
     <div class="filter-panel" id="filter-panel" hidden></div>
   </div>
 
+  <!-- Enlarged group card -->
   <dialog class="card-dialog" id="card-dialog" aria-labelledby="dialog-group-label dialog-title">
     <div class="dialog-inner">
       <div class="dialog-head">
@@ -154,6 +173,7 @@
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           Previous group
         </button>
+        <a class="btn btn-primary" id="dialog-work" href="#draw">Work on this scenario</a>
         <button type="button" class="btn btn-quiet" id="dialog-next">
           Next group
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -162,8 +182,38 @@
     </div>
   </dialog>
 
+  <!-- Add or edit your own scenario -->
+  <dialog class="form-dialog" id="own-dialog" aria-labelledby="own-heading">
+    <form class="dialog-inner own-form" id="own-form" novalidate>
+      <div class="dialog-head">
+        <h2 class="own-heading" id="own-heading">Add your own scenario</h2>
+        <button type="button" class="icon-btn dialog-close" id="own-close" aria-label="Close">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <p class="form-help">Use an example from your own work or practice. <strong>Remove or change names and any details that could identify a student, colleague or organisation.</strong> It stays on this device unless you share the link with your group.</p>
+      <div class="field">
+        <label for="own-title">Title <span class="optional">(optional)</span></label>
+        <input type="text" id="own-title" maxlength="80" autocomplete="off" placeholder="For example: The AI-written personal statement">
+      </div>
+      <div class="field">
+        <label for="own-setting">Setting <span class="optional">(optional)</span></label>
+        <select id="own-setting"></select>
+      </div>
+      <div class="field">
+        <label for="own-text">The scenario</label>
+        <textarea id="own-text" rows="6" maxlength="1500" aria-describedby="own-error own-count"></textarea>
+        <p class="field-meta"><span class="field-error" id="own-error"></span><span class="field-count" id="own-count" aria-live="off">0 / 1500</span></p>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn btn-quiet" id="own-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="own-submit">Save and start</button>
+      </div>
+    </form>
+  </dialog>
+
   <div class="print-sheet" id="print-sheet" aria-hidden="true"></div>
   <div class="visually-hidden" id="announcer" aria-live="polite" aria-atomic="true"></div>
-  <noscript><p class="noscript">This page needs JavaScript turned on to draw scenarios.</p></noscript>
+  <noscript><p class="noscript">This page needs JavaScript turned on to show the scenarios.</p></noscript>
 </body>
 </html>

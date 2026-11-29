@@ -3,11 +3,17 @@
    show up as soon as they are live. If the network is down or very slow, the
    last good copy is used instead, so a reload mid-session still works. */
 
-var CACHE = 'spoilt-for-choice-v1';
+var CACHE = 'spoilt-for-choice-v2';
 var CORE = [
   './', 'index.html', 'styles.css', 'app.js', 'scenarios.json',
+  'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'site.webmanifest',
+  'fonts/raleway-latin.woff2',
   'fonts/josefin-sans-latin.woff2', 'fonts/josefin-sans-latin-ext.woff2',
-  'fonts/source-sans-3-latin.woff2', 'fonts/source-sans-3-latin-ext.woff2'
+  'fonts/source-sans-3-latin.woff2', 'fonts/source-sans-3-latin-ext.woff2',
+  // For downloading notes as a PDF, so it works without Wi-Fi too
+  'vendor/jspdf.umd.min.js',
+  'fonts/pdf/source-sans-3-regular.ttf', 'fonts/pdf/source-sans-3-bold.ttf',
+  'fonts/pdf/josefin-sans-bold.ttf', 'fonts/pdf/raleway-bold.ttf'
 ];
 var NETWORK_TIMEOUT_MS = 4000;
 
@@ -34,8 +40,9 @@ self.addEventListener('fetch', function (event) {
   if (request.method !== 'GET') return;
   var url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  // Font files never change, so serve them from the cache when we have them.
-  event.respondWith(url.pathname.indexOf('/fonts/') !== -1 ? cacheFirst(request) : networkFirst(request));
+  // Fonts and the PDF library never change, so serve them from the cache when we have them.
+  var fixed = url.pathname.indexOf('/fonts/') !== -1 || url.pathname.indexOf('/vendor/') !== -1;
+  event.respondWith(fixed ? cacheFirst(request) : networkFirst(request));
 });
 
 function networkFirst(request) {

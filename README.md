@@ -1,35 +1,54 @@
 # Spoilt for Choice: scenarios
 
-A scenario randomiser for the *Spoilt for Choice* workshop on AI and career decision-making (NAGCAS 2026).
+Scenarios for the *Spoilt for Choice* workshop on AI and career decision-making. Workshop participants open it on their own phones or laptops, pick a scenario, discuss it with their group, write notes against the three prompts, and download their notes as a PDF at the end. The exercise runs for about 10 minutes.
 
 **Live link:** https://barnandbee.github.io/scenarios/
 
 It's plain HTML, CSS and JavaScript with no build step. The scenarios live in `scenarios.json`. Edit that file, push, and the live app updates.
 
-## Running the session
+## How participants use it
+
+1. **Choose a scenario** in one of three ways:
+   - **Draw a scenario** picks one at random. There are no repeats on that device until every scenario has been drawn.
+   - **Browse all** lists every scenario, so people can choose their own.
+   - **Add your own** lets a group work on an anonymised example from their own practice (see below).
+2. **Discuss and make notes.** Under the scenario are the three prompts, each with its own notes box:
+   - How might you instinctively act in/approach that scenario?
+   - How might you be a ‘critical mediator’ and engage with and/or plan for student AI use in this scenario?
+   - What is easy and what is difficult in the scenario?
+
+   Notes save on the device as people type, so a reload or a locked phone doesn't lose them.
+3. **Download notes as PDF.** This gives an A4 PDF with the scenario, the three prompts and their notes, plus an optional name or group. Prompts left blank get lines to write on. If someone worked on more than one scenario, each gets its own page, with the one on screen first.
+
+Everyone in a group can do this on their own device at the same time. Nothing is sent anywhere: scenarios, notes and names stay in that browser until the person clears them.
+
+### Add your own scenario
+
+**Add your own** opens a short form (title, setting, scenario text) that reminds people to remove or change anything identifying. The scenario then works like any other, with notes and a PDF. Own scenarios:
+
+- stay on the device where they were added, listed under **Your own** in Browse all
+- never come up in random draws
+- can be edited or deleted
+- can be passed around with **Share with group**, which copies a link containing the scenario. Anyone who opens the link gets their own copy to make notes on. The text travels in the part of the link after `#`, which browsers don't send to the website.
+
+### Group mode (optional)
+
+The **Groups** tab deals one different scenario to each numbered group, for when you've allocated group numbers. A note at the top tells participants that otherwise they choose their own. Click a group card to enlarge it, then **Work on this scenario** to make notes. **Copy deal link** shares the whole deal.
+
+### Keys
 
 | Key | Does |
 | --- | --- |
-| <kbd>Space</kbd> | Draw a scenario (Draw view) |
+| <kbd>Space</kbd> | Draw a scenario (Draw view; never while typing) |
+| <kbd>T</kbd> | Start/pause the 10-minute timer |
 | <kbd>F</kbd> | Full screen on/off |
-| <kbd>T</kbd> | Start/pause the 6-minute timer |
-| <kbd>Esc</kbd> | Close an enlarged group card |
-| <kbd>←</kbd> <kbd>→</kbd> | Previous/next group in an enlarged card |
+| <kbd>Esc</kbd> | Close an enlarged group card or the form |
 
-- **Draw**: picks a random scenario. There are no repeats until every scenario in the current filter has been drawn, and the next draw after that starts a new round. **Reset** starts again. Your place is remembered in the browser if the page is reloaded.
-- **Filters**: narrow the pool by setting (and by career learning type, if the data has one). Filters apply to Draw, Groups, Browse and printing.
-- **Groups**: enter the number of groups and press **Deal scenarios**. Each group gets a different scenario. Click a card to enlarge it.
-- **Browse all**: every scenario, grouped by setting. **Show on screen** puts one up in the Draw view.
-- **Timer**: 6 minutes, in the top bar. It turns yellow at 1 minute left. There's no sound. To change the length, edit `TIMER_SECONDS` near the top of `app.js`.
-
-### Sharing links
-
-- Each scenario has its own address, e.g. `https://barnandbee.github.io/scenarios/#scenario-7`. Use **Copy link** on any scenario.
-- A group deal is shareable too: after dealing, press **Copy deal link**. Anyone who opens it sees the same groups in the same order.
+The **timer** sits in the top bar and turns yellow with 1 minute left. There's no sound. To change the length, edit `TIMER_SECONDS` near the top of `app.js`.
 
 ### If the venue Wi-Fi drops
 
-Once the page has loaded it doesn't need the network again. Fonts are stored in this repo rather than loaded from Google, and a small service worker (`sw.js`) keeps a copy of the site, so reloading the page offline still works on any device that has opened it once before.
+Once the page has loaded it doesn't need the network, including for the PDF. Fonts and the PDF library are stored in this repo, and a service worker (`sw.js`) keeps a copy of the site, so reloading offline works on any device that has opened the page once before.
 
 ## Editing the scenarios
 
@@ -47,17 +66,17 @@ Once the page has loaded it doesn't need the network again. Fonts are stored in 
 
 | Field | Notes |
 | --- | --- |
-| `id` | A whole number, different for every scenario. It's used in links (`#scenario-7`), so avoid changing ids you've already shared. |
-| `title` | Shown large on screen and on the slips. |
-| `setting` | Builds the **Setting** filter and tag. (`context` also works, for older copies of the file.) |
+| `id` | A whole number, different for every scenario. It's used in links (`#scenario-7`) and to keep people's notes, so don't change ids once the session has started. |
+| `title` | Shown large on screen, on the slips and in the PDF. |
+| `setting` | Builds the **Setting** filter and tag. (`context` also works.) |
 | `learning` | Optional. Type of career learning, e.g. a DOTS stage. As soon as two or more different values appear, a **Career learning** filter and tag show up automatically. |
 | `text` | The scenario. Shown exactly as written. |
 
-Things that break JSON: a missing comma between scenarios, a trailing comma after the last one, and unescaped double quotes inside text (write `\"` or use single quotes). If the file can't be read, the page says so instead of drawing.
+Things that break JSON: a missing comma between scenarios, a trailing comma after the last one, and unescaped double quotes inside text (write `\"` or use single quotes). If the file can't be read, the page says so.
 
 ### Change and publish
 
-**On github.com (no software needed):** open `scenarios.json` in the repo, click the pencil icon, make your changes and press **Commit changes**.
+**On github.com (no software needed):** open `scenarios.json` in the repo, click the pencil icon, make your changes and press **Commit changes** (on the `main` branch).
 
 **From your computer:**
 
@@ -75,12 +94,14 @@ git push
 
 GitHub Pages usually takes a minute or two to go live after each push. If the old version still shows after that, do a hard refresh (Ctrl+Shift+R, or Cmd+Shift+R on a Mac). GitHub can cache files for up to 10 minutes.
 
-## Printing slips
+## Printing slips (for the facilitator)
 
-1. Choose filters first if you only want some scenarios (the default is all of them).
-2. Press **Print slips** in the top bar, or use the browser's Print command (Ctrl+P / Cmd+P) from any view.
+1. Go to **Browse all**. Choose filters first if you only want some scenarios.
+2. Press **Print slips** (shown on laptops and larger screens).
 3. In the print dialog, choose A4 and set scale to 100% (or "Default"). Leave headers and footers off.
-4. You get four slips per A4 page, each with the title, tags and text (no discussion questions). Cut along the two dashed lines.
+4. You get four slips per A4 page, each with the title, tags and text (no prompts). Cut along the two dashed lines.
+
+If someone uses the browser's Print command while a scenario is on screen, they get their notes instead. This is also the fallback if a browser can't make the PDF.
 
 ## Running it locally
 
@@ -99,20 +120,20 @@ Then open http://localhost:8000.
 3. Under **Build and deployment**, set **Source** to **Deploy from a branch**, then choose **main** and **/ (root)**, and press **Save**.
 4. After a minute or two the site is live at https://barnandbee.github.io/scenarios/.
 
-The empty `.nojekyll` file tells GitHub Pages to serve the files as they are.
-
 ## Files
 
 | File | What it is |
 | --- | --- |
 | `index.html` | The page |
 | `styles.css` | Layout, colours, print slips |
-| `app.js` | Drawing, filters, groups, links, timer |
+| `app.js` | Drawing, notes, PDF, your own scenarios, filters, groups, timer |
 | `scenarios.json` | The scenarios |
 | `sw.js` | Offline copy of the site |
-| `fonts/` | Josefin Sans and Source Sans 3 from Google Fonts, under the SIL Open Font License (licence files included) |
+| `favicon.svg`, `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest` | Icons for browser tabs, bookmarks and phone home screens |
+| `fonts/` | Raleway (site title), Josefin Sans (headings) and Source Sans 3 (text) from Google Fonts, under the SIL Open Font License (licence files included). `fonts/pdf/` holds copies prepared for the PDF. |
+| `vendor/jspdf.umd.min.js` | jsPDF 4.2.1, used to make the PDF (MIT licence, in `vendor/jspdf-LICENSE.txt`) |
 | `.nojekyll` | Tells GitHub Pages not to process the site |
 
 ---
 
-NAGCAS 2026 · Barnaby Mollett · [futurereferenced.com](https://futurereferenced.com)
+Barnaby Mollett · [futurereferenced.com](https://futurereferenced.com)
