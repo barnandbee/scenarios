@@ -1018,6 +1018,15 @@ main {
 .about .face-item p + p { margin-top: 2px; }
 .face-here::before { content: "In this tool: "; font-weight: 700; }
 
+.about-refs {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding-left: 1.2em;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
 .noscript { padding: 24px var(--gutter); font-size: 20px; }
 
 /* ---------- Short screens, e.g. a 1280 x 720 projector ---------- */
@@ -1161,7 +1170,7 @@ main {
 
   /* The "How AI was used" statement */
   .print-about .about { max-width: none; margin: 0; font-size: 11.5pt; line-height: 1.5; }
-  .print-about * { color: #000 !important; background: none !important; }
+  .print-about * { color: #000 !important; background: none !important; text-decoration-color: #000 !important; }
   .print-about .about-title { font-size: 22pt; margin-bottom: 4mm; }
   .print-about .about-lead { font-size: 12.5pt; }
   .print-about h2 { font-size: 14pt; margin: 6mm 0 2mm; break-after: avoid; }
@@ -1174,4 +1183,6 @@ main {
   .print-about .face-cica,
   .print-about .face-here { font-size: 11pt; }
   .print-about .face-item { grid-template-columns: 45mm 1fr; }
+  .print-about .about-refs { font-size: 10.5pt; gap: 1.5mm; }
+  .print-about .about-refs a::after { content: " " attr(href); overflow-wrap: anywhere; }
 }
