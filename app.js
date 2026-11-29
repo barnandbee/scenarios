@@ -351,8 +351,8 @@
     var text = document.body.textContent + QUESTIONS.join('') +
       state.scenarios.map(function (s) { return s.title + s.text + s.setting + s.learning; }).join('');
     var sample = Array.from(new Set(Array.from(text))).join('');
-    ['600 1em "Josefin Sans"', '700 1em "Josefin Sans"', '700 1em "Raleway"',
-      '400 1em "Source Sans 3"', '600 1em "Source Sans 3"', '700 1em "Source Sans 3"']
+    ['400 1em "Josefin Sans"', '600 1em "Josefin Sans"', '700 1em "Josefin Sans"',
+      '600 1em "Raleway"', '700 1em "Raleway"']
       .forEach(function (font) { document.fonts.load(font, sample).catch(function () {}); });
   }
 
@@ -850,9 +850,9 @@
     });
   }
 
+  // Raleway for headings, Josefin Sans for text, as on the page.
   var PDF_FONTS = [
-    { file: 'fonts/pdf/source-sans-3-regular.ttf', family: 'SourceSans3', style: 'normal' },
-    { file: 'fonts/pdf/source-sans-3-bold.ttf', family: 'SourceSans3', style: 'bold' },
+    { file: 'fonts/pdf/josefin-sans-regular.ttf', family: 'JosefinSans', style: 'normal' },
     { file: 'fonts/pdf/josefin-sans-bold.ttf', family: 'JosefinSans', style: 'bold' },
     { file: 'fonts/pdf/raleway-bold.ttf', family: 'Raleway', style: 'bold' }
   ];
@@ -913,9 +913,9 @@
     font('Raleway', 'bold', 24);
     doc.text('Spoilt for Choice', M, y + 8);
     y += 14;
-    font('SourceSans3', 'normal', 11.5);
-    write('Scenario notes · ' + date, M, CW, 11.5);
-    if (clean(state.name)) write(clean(state.name), M, CW, 11.5);
+    font('JosefinSans', 'normal', 12.5);
+    write('Scenario notes · ' + date, M, CW, 12.5);
+    if (clean(state.name)) write(clean(state.name), M, CW, 12.5);
     y += 6;
 
     ids.forEach(function (id, n) {
@@ -925,18 +925,18 @@
       var notes = getNotes(id);
 
       // Scenario
-      font('JosefinSans', 'bold', 9);
+      font('Raleway', 'bold', 8.5);
       var kicker = (s.own ? 'Your own scenario' : 'Scenario ' + s.id) + (s.setting ? ' · ' + s.setting : '') + (s.learning ? ' · ' + s.learning : '');
-      write(kicker.toUpperCase(), M, CW, 9, 1.4, { charSpace: 0.4 });
+      write(kicker.toUpperCase(), M, CW, 8.5, 1.4, { charSpace: 0.4 });
       y += 1;
-      font('JosefinSans', 'bold', 18);
-      write(s.title, M, CW, 18, 1.15);
+      font('Raleway', 'bold', 18);
+      write(s.title, M, CW, 18, 1.2);
       y += 2;
 
       // Scenario text in a tinted box
-      font('SourceSans3', 'normal', 12);
+      font('JosefinSans', 'normal', 13);
       var textLines = doc.splitTextToSize(pdfText(s.text), CW - 10);
-      var boxH = textLines.length * 12 * PT * 1.4 + 8;
+      var boxH = textLines.length * 13 * PT * 1.4 + 8;
       ensure(Math.min(boxH, 60));
       if (y + boxH <= BOTTOM) {
         doc.setFillColor(WASH[0], WASH[1], WASH[2]);
@@ -944,10 +944,10 @@
         doc.setLineWidth(0.5);
         doc.roundedRect(M, y, CW, boxH, 3, 3, 'FD');
         y += 4;
-        write(s.text, M + 5, CW - 10, 12, 1.4);
+        write(s.text, M + 5, CW - 10, 13, 1.4);
         y += 4;
       } else {
-        write(s.text, M, CW, 12, 1.4);
+        write(s.text, M, CW, 13, 1.4);
       }
       y += 7;
 
@@ -956,15 +956,15 @@
         ensure(24);
         doc.setFillColor(YELLOW[0], YELLOW[1], YELLOW[2]);
         doc.circle(M + 3.2, y + 2.6, 3.2, 'F');
-        font('SourceSans3', 'bold', 10.5);
-        doc.text(String(i + 1), M + 3.2, y + 4.1, { align: 'center' });
-        font('SourceSans3', 'bold', 12);
-        write(q, M + 9, CW - 9, 12, 1.3);
+        font('Raleway', 'bold', 10);
+        doc.text(String(i + 1), M + 3.2, y + 4.0, { align: 'center' });
+        font('JosefinSans', 'bold', 12.5);
+        write(q, M + 9, CW - 9, 12.5, 1.35);
         y += 1.5;
         var text = notes[i].trim();
         if (text) {
-          font('SourceSans3', 'normal', 11.5);
-          write(text, M + 9, CW - 9, 11.5, 1.45);
+          font('JosefinSans', 'normal', 12.5);
+          write(text, M + 9, CW - 9, 12.5, 1.45);
         } else {
           // Blank lines to write on
           for (var l = 0; l < 4; l++) {
@@ -984,7 +984,7 @@
     var pages = doc.getNumberOfPages();
     for (var p = 1; p <= pages; p++) {
       doc.setPage(p);
-      font('SourceSans3', 'normal', 9);
+      font('JosefinSans', 'normal', 9.5);
       doc.text(CREDIT, M, PAGE_H - 10);
       doc.text('Page ' + p + ' of ' + pages, PAGE_W - M, PAGE_H - 10, { align: 'right' });
     }

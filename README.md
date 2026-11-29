@@ -130,7 +130,7 @@ Then open http://localhost:8000.
 | `scenarios.json` | The scenarios |
 | `sw.js` | Offline copy of the site |
 | `favicon.svg`, `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest` | Icons for browser tabs, bookmarks and phone home screens |
-| `fonts/` | Raleway (site title), Josefin Sans (headings) and Source Sans 3 (text) from Google Fonts, under the SIL Open Font License (licence files included). `fonts/pdf/` holds copies prepared for the PDF. |
+| `fonts/` | Raleway (title, headings, buttons) and Josefin Sans (text) from Google Fonts, under the SIL Open Font License (licence files included). `fonts/pdf/` holds copies prepared for the PDF. |
 | `vendor/jspdf.umd.min.js` | jsPDF 4.2.1, used to make the PDF (MIT licence, in `vendor/jspdf-LICENSE.txt`) |
 | `.nojekyll` | Tells GitHub Pages not to process the site |
 

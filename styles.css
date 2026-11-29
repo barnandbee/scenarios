@@ -1,13 +1,17 @@
 /* Spoilt for Choice: scenarios
    Colours and fonts follow the workshop slide deck. */
 
-/* Raleway (site title), Josefin Sans and Source Sans 3 from Google Fonts, served from this repo so
+/* Raleway (headings) and Josefin Sans (text) from Google Fonts, served from this repo so
    the page never has to reach another site (SIL Open Font License, see fonts/). */
 @font-face {
   font-family: "Josefin Sans";
   font-style: normal;
   font-weight: 100 700;
   font-display: swap;
+  /* Josefin's capitals sit high in the line; these centre text in buttons and tags */
+  ascent-override: 80%;
+  descent-override: 20%;
+  line-gap-override: 0%;
   src: url("fonts/josefin-sans-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -16,6 +20,10 @@
   font-style: normal;
   font-weight: 100 700;
   font-display: swap;
+  /* Josefin's capitals sit high in the line; these centre text in buttons and tags */
+  ascent-override: 80%;
+  descent-override: 20%;
+  line-gap-override: 0%;
   src: url("fonts/josefin-sans-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
@@ -28,19 +36,11 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Source Sans 3";
+  font-family: "Raleway";
   font-style: normal;
-  font-weight: 200 900;
+  font-weight: 100 900;
   font-display: swap;
-  src: url("fonts/source-sans-3-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Source Sans 3";
-  font-style: normal;
-  font-weight: 200 900;
-  font-display: swap;
-  src: url("fonts/source-sans-3-latin-ext.woff2") format("woff2");
+  src: url("fonts/raleway-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
@@ -57,9 +57,9 @@
   --card: #FFFFFF;
   --line: #E2DED4;
 
-  --font-title: "Raleway", "Avenir Next", "Segoe UI", system-ui, sans-serif;
-  --font-head: "Josefin Sans", "Avenir Next", "Century Gothic", "Segoe UI", system-ui, sans-serif;
-  --font-body: "Source Sans 3", "Source Sans Pro", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-head: "Raleway", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;   /* headings, buttons, labels */
+  --font-body: "Josefin Sans", "Century Gothic", "Avenir Next", system-ui, -apple-system, sans-serif;  /* text */
+  --font-title: var(--font-head);
 
   --gutter: clamp(16px, 3vw, 48px);
   --radius-lg: clamp(18px, 1.6vw, 28px);
@@ -67,22 +67,22 @@
   --shadow: 0 1px 2px rgba(73, 89, 104, 0.08), 0 10px 28px rgba(73, 89, 104, 0.09);
 
   /* Type scale. Scenario text is at least 28px from 900px wide up. */
-  --scenario-text: 21px;
+  --scenario-text: 22px;
   --scenario-title: clamp(28px, 1rem + 2.4vw, 60px);
-  --question-text: 18px;
-  --tag-text: 15px;
+  --question-text: 19px;
+  --tag-text: 16px;
 
   color-scheme: light;
 }
 
 @media (min-width: 600px) {
-  :root { --scenario-text: 24px; --question-text: 19px; --tag-text: 16px; }
+  :root { --scenario-text: 26px; --question-text: 20px; --tag-text: 17px; }
 }
 @media (min-width: 900px) {
   :root {
-    --scenario-text: clamp(28px, 0.5rem + 1.6vw, 42px);
-    --question-text: clamp(19px, 0.55rem + 0.75vw, 25px);
-    --tag-text: clamp(16px, 0.55rem + 0.5vw, 22px);
+    --scenario-text: clamp(30px, 0.55rem + 1.7vw, 44px);
+    --question-text: clamp(20px, 0.6rem + 0.8vw, 26px);
+    --tag-text: clamp(17px, 0.6rem + 0.5vw, 23px);
   }
 }
 
@@ -99,8 +99,9 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 18px;
+  font-size: 19px;
   line-height: 1.5;
+  font-variant-numeric: lining-nums;
   overflow-wrap: break-word;
 }
 
@@ -174,7 +175,7 @@ kbd {
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.06em;
-  padding: 0.35em 0.7em 0.2em;
+  padding: 0.28em 0.7em;
   border: 1.5px solid var(--teal);
   border-radius: 999px;
 }
@@ -190,7 +191,7 @@ kbd {
 }
 .view-nav a {
   display: block;
-  padding: 0.6em 1.05em 0.45em;
+  padding: 0.55em 1.05em;
   border-radius: 999px;
   color: var(--bg);
   font-family: var(--font-head);
@@ -255,7 +256,7 @@ kbd {
   min-width: 2.9em;
   font-size: 20px;
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
   line-height: 1;
 }
 .timer .icon-pause { display: none; }
@@ -303,15 +304,15 @@ main {
 .toolbar-side { gap: 10px 12px; }
 .filter-slot:empty { display: none; }
 
-.view-title { font-size: clamp(24px, 1rem + 1vw, 36px); padding-top: 0.15em; }
+.view-title { font-size: clamp(24px, 1rem + 1vw, 36px); }
 
-.hint { font-size: 16px; }
+.hint { font-size: 17px; }
 @media (hover: none) { .hint { display: none; } }
 
 .progress {
-  font-size: clamp(16px, 0.8rem + 0.35vw, 20px);
+  font-size: clamp(17px, 0.85rem + 0.35vw, 21px);
   font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 .note:empty { display: none; }
 .note {
@@ -320,7 +321,7 @@ main {
   border-radius: 12px;
   background: var(--yellow-wash);
   border: 1.5px solid var(--yellow);
-  font-size: 17px;
+  font-size: 18px;
 }
 
 /* ---------- Buttons ---------- */
@@ -331,7 +332,7 @@ main {
   justify-content: center;
   gap: 0.5em;
   min-height: 44px;
-  padding: 0.55em 1.1em 0.45em;
+  padding: 0.5em 1.1em;
   border: 2px solid transparent;
   border-radius: 999px;
   background: transparent;
@@ -343,26 +344,25 @@ main {
   text-decoration: none;
   white-space: nowrap;
 }
-.btn .icon { margin-top: -0.15em; }
 .btn-primary {
   background: var(--yellow);
   box-shadow: 0 2px 0 rgba(73, 89, 104, 0.28);
   font-size: 19px;
-  padding: 0.65em 1.35em 0.5em;
+  padding: 0.58em 1.35em;
 }
 .btn-primary:hover:not(:disabled) { background: var(--yellow-deep); }
 .btn-primary:active:not(:disabled) { box-shadow: 0 1px 0 rgba(73, 89, 104, 0.28); }
-.btn-draw { font-size: clamp(21px, 0.9rem + 0.9vw, 32px); padding: 0.62em 1.45em 0.48em; }
+.btn-draw { font-size: clamp(21px, 0.9rem + 0.9vw, 32px); padding: 0.55em 1.45em; }
 .btn-quiet { background: var(--card); border-color: var(--teal); }
 .btn-quiet:hover:not(:disabled) { background: var(--teal-wash); }
-.btn-small { min-height: 38px; padding: 0.45em 0.9em 0.35em; font-size: 15px; }
+.btn-small { min-height: 38px; padding: 0.4em 0.9em; font-size: 15px; }
 .btn:disabled { opacity: 0.55; box-shadow: none; }
 .copy-btn.is-copied { background: var(--teal-tint); }
 
 /* ---------- Filters ---------- */
 
 .filter-summary {
-  padding: 0.2em 0.6em 0.1em;
+  padding: 0.15em 0.6em;
   border-radius: 999px;
   background: var(--teal-tint);
   font-family: var(--font-body);
@@ -403,7 +403,7 @@ main {
   border: 2px solid var(--line);
   border-radius: 999px;
   background: var(--bg);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 600;
   line-height: 1.2;
   cursor: pointer;
@@ -437,7 +437,7 @@ main {
   border-width: 0 2.5px 2.5px 0;
   transform: rotate(45deg);
 }
-.chip-count { font-weight: 400; font-variant-numeric: tabular-nums; }
+.chip-count { font-weight: 400; font-variant-numeric: lining-nums tabular-nums; }
 .chip:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
 @supports not selector(:has(*)) {
   .chip:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
@@ -453,7 +453,7 @@ main {
   font-size: clamp(18px, 0.8rem + 0.7vw, 26px);
 }
 .empty-state[hidden] { display: none; }
-.empty-title { font-size: clamp(26px, 1rem + 1.8vw, 48px); margin-bottom: 0.4em; padding-top: 0.15em; }
+.empty-title { font-size: clamp(26px, 1rem + 1.8vw, 48px); margin-bottom: 0.4em; }
 .empty-state p + p { margin-top: 0.5em; }
 .empty-small { font-size: 0.8em; }
 .empty-state.is-error { border-color: var(--yellow); background: var(--yellow-wash); text-align: left; }
@@ -493,18 +493,16 @@ main {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  padding-top: 0.15em;
 }
 .scenario-title {
   font-size: var(--scenario-title);
   line-height: 1.08;
-  padding-top: 0.12em;
   margin-bottom: clamp(8px, 1vw, 18px);
 }
 .scenario-text {
   font-size: var(--scenario-text);
-  line-height: 1.42;
-  max-width: 62ch;
+  line-height: 1.45;
+  max-width: 56ch;
 }
 
 .tags {
@@ -518,7 +516,7 @@ main {
 .tag {
   display: inline-flex;
   align-items: center;
-  padding: 0.28em 0.85em 0.24em;
+  padding: 0.26em 0.85em;
   border: 2px solid var(--teal);
   border-radius: 999px;
   background: var(--teal-wash);
@@ -527,7 +525,7 @@ main {
   line-height: 1.2;
 }
 .tag-learning { border-color: var(--yellow); background: var(--yellow-wash); }
-.tags-small .tag { font-size: 14px; padding: 0.2em 0.7em 0.16em; }
+.tags-small .tag { font-size: 15px; padding: 0.18em 0.7em; }
 
 .questions {
   margin-top: clamp(16px, 1.8vw, 32px);
@@ -541,7 +539,6 @@ main {
   font-size: clamp(14px, 0.55rem + 0.5vw, 19px);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  padding-top: 0.15em;
 }
 .questions ol {
   display: grid;
@@ -571,7 +568,6 @@ main {
   font-size: 0.85em;
   font-weight: 700;
   line-height: 1;
-  padding-top: 0.12em;
 }
 
 /* ---------- Notes ---------- */
@@ -595,9 +591,8 @@ main {
   font-size: clamp(15px, 0.6rem + 0.5vw, 19px);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  padding-top: 0.15em;
 }
-.save-status { font-size: 15px; }
+.save-status { font-size: 16px; }
 .save-status.is-warning { font-weight: 700; }
 .prompts {
   display: grid;
@@ -626,7 +621,6 @@ main {
   font-size: 0.85em;
   font-weight: 700;
   line-height: 1;
-  padding-top: 0.12em;
 }
 .note-input,
 .form-dialog input,
@@ -641,7 +635,7 @@ main {
   background: var(--card);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 18px; /* 16px or more stops phones zooming in */
+  font-size: 19px; /* 16px or more stops phones zooming in */
   line-height: 1.45;
 }
 .note-input { min-height: 5.2em; resize: vertical; overflow: hidden; }
@@ -665,8 +659,8 @@ main {
   border-top: 1px solid #C8E3DF;
 }
 .name-field { flex: 1 1 260px; max-width: 420px; }
-.name-field label { display: block; margin-bottom: 6px; font-size: 16px; font-weight: 600; }
-.name-field input { font-size: 17px; padding: 8px 12px; }
+.name-field label { display: block; margin-bottom: 6px; font-size: 17px; font-weight: 600; }
+.name-field input { font-size: 18px; padding: 8px 12px; }
 .notes-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
 .add-own-btn .icon,
@@ -683,7 +677,7 @@ main {
 .tag-own { border-color: var(--ink); background: var(--card); }
 .browse-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .badge-notes {
-  padding: 0.2em 0.7em 0.1em;
+  padding: 0.15em 0.7em;
   border-radius: 999px;
   background: var(--yellow);
   font-size: 14px;
@@ -703,14 +697,14 @@ main {
   box-shadow: 0 20px 60px rgba(30, 40, 50, 0.35);
 }
 .form-dialog::backdrop { background: rgba(58, 71, 83, 0.72); }
-.own-heading { font-size: clamp(22px, 1rem + 1vw, 30px); padding-top: 0.15em; }
-.form-help { margin-bottom: 18px; font-size: 17px; }
+.own-heading { font-size: clamp(22px, 1rem + 1vw, 30px); }
+.form-help { margin-bottom: 18px; font-size: 18px; }
 .field { margin-bottom: 16px; }
-.field label { display: block; margin-bottom: 6px; font-weight: 700; font-size: 17px; }
+.field label { display: block; margin-bottom: 6px; font-weight: 700; font-size: 18px; }
 .optional { font-weight: 400; }
 .form-dialog textarea { min-height: 9em; resize: vertical; }
 .form-dialog select { appearance: auto; }
-.field-meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 4px; font-size: 15px; }
+.field-meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 4px; font-size: 16px; }
 .field-error { font-weight: 700; }
 .form-dialog textarea[aria-invalid="true"] { border-color: var(--ink); border-width: 3px; }
 
@@ -720,7 +714,7 @@ main {
   border-radius: 12px;
   background: var(--yellow-wash);
   border: 1.5px solid var(--yellow);
-  font-size: 18px;
+  font-size: 19px;
 }
 .groups-intro a { font-weight: 700; }
 
@@ -731,7 +725,6 @@ main {
   font-family: var(--font-head);
   font-size: 19px;
   font-weight: 700;
-  padding-top: 0.15em;
 }
 .stepper {
   display: inline-flex;
@@ -761,7 +754,7 @@ main {
   text-align: center;
   font-size: 22px;
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
   -moz-appearance: textfield;
   appearance: textfield;
 }
@@ -808,7 +801,7 @@ main {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.group-num > span:first-child { padding-top: 0.15em; }
+.group-num > span:first-child { }
 .group-badge {
   display: grid;
   place-items: center;
@@ -817,9 +810,8 @@ main {
   background: var(--yellow);
   font-size: 1.35em;
   letter-spacing: 0;
-  padding-top: 0.12em;
 }
-.group-title { font-size: clamp(21px, 0.9rem + 0.75vw, 32px); line-height: 1.12; padding-top: 0.1em; }
+.group-title { font-size: clamp(21px, 0.9rem + 0.75vw, 32px); line-height: 1.12; }
 .group-open {
   padding: 0;
   border: 0;
@@ -831,7 +823,7 @@ main {
 .group-open::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .group-open:focus-visible { outline: none; }
 .group-text {
-  font-size: clamp(16px, 0.75rem + 0.35vw, 21px);
+  font-size: clamp(17px, 0.8rem + 0.35vw, 22px);
   line-height: 1.4;
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -882,7 +874,7 @@ main {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.dialog-group > span:first-child { padding-top: 0.15em; }
+.dialog-group > span:first-child { }
 .dialog-close { width: 48px; height: 48px; background: var(--card); border: 2px solid var(--teal); }
 .dialog-close:hover { background: var(--teal-wash); }
 .dialog-foot {
@@ -904,7 +896,6 @@ main {
   gap: 0.2em 0.6em;
   margin-bottom: 14px;
   font-size: clamp(21px, 0.9rem + 0.8vw, 30px);
-  padding-top: 0.15em;
 }
 .browse-heading .count { font-family: var(--font-body); font-size: 0.65em; font-weight: 600; }
 .browse-grid {
@@ -926,8 +917,8 @@ main {
   background: var(--card);
 }
 .browse-card .scenario-num { font-size: 14px; }
-.browse-card h3 { font-size: 23px; padding-top: 0.1em; }
-.browse-card .browse-text { flex: 1; font-size: 18px; line-height: 1.45; }
+.browse-card h3 { font-size: 23px; }
+.browse-card .browse-text { flex: 1; font-size: 19px; line-height: 1.45; }
 .browse-card .tags { margin-top: 0; }
 .browse-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 
@@ -936,7 +927,7 @@ main {
 .site-footer {
   padding: 20px var(--gutter) 24px;
   text-align: center;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .noscript { padding: 24px var(--gutter); font-size: 20px; }
@@ -1040,7 +1031,7 @@ main {
     display: flex;
     flex-direction: column;
     gap: 4.5mm;
-    padding: 15mm 13mm;
+    padding: 13mm 13mm 12mm;
     overflow: hidden;
     color: #000;
   }
@@ -1060,12 +1051,12 @@ main {
     color: #000;
     font-size: 10pt;
   }
-  .slip-text { font-size: 15pt; line-height: 1.42; color: #000; }
+  .slip-text { font-size: 15pt; line-height: 1.4; color: #000; }
   .slip-foot { margin-top: auto; font-size: 8pt; }
 
   /* Notes, if the PDF can't be made or the browser's Print command is used */
   @page notes { size: A4 portrait; margin: 16mm 18mm; }
-  .print-notes { page: notes; color: #000; font-size: 11.5pt; }
+  .print-notes { page: notes; color: #000; font-size: 12.5pt; }
   .print-notes-brand { font-family: var(--font-title); font-size: 22pt; font-weight: 700; }
   .print-notes-meta { margin-bottom: 8mm; }
   .print-notes-item + .print-notes-item { break-before: page; }

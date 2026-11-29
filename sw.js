@@ -3,17 +3,16 @@
    show up as soon as they are live. If the network is down or very slow, the
    last good copy is used instead, so a reload mid-session still works. */
 
-var CACHE = 'spoilt-for-choice-v2';
+var CACHE = 'spoilt-for-choice-v3';
 var CORE = [
   './', 'index.html', 'styles.css', 'app.js', 'scenarios.json',
   'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'site.webmanifest',
-  'fonts/raleway-latin.woff2',
+  'fonts/raleway-latin.woff2', 'fonts/raleway-latin-ext.woff2',
   'fonts/josefin-sans-latin.woff2', 'fonts/josefin-sans-latin-ext.woff2',
-  'fonts/source-sans-3-latin.woff2', 'fonts/source-sans-3-latin-ext.woff2',
   // For downloading notes as a PDF, so it works without Wi-Fi too
   'vendor/jspdf.umd.min.js',
-  'fonts/pdf/source-sans-3-regular.ttf', 'fonts/pdf/source-sans-3-bold.ttf',
-  'fonts/pdf/josefin-sans-bold.ttf', 'fonts/pdf/raleway-bold.ttf'
+  'fonts/pdf/josefin-sans-regular.ttf', 'fonts/pdf/josefin-sans-bold.ttf',
+  'fonts/pdf/raleway-bold.ttf'
 ];
 var NETWORK_TIMEOUT_MS = 4000;
 
