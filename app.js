@@ -1026,9 +1026,18 @@
   function buildPrintSheet() {
     if (!state.loaded) return;
     var mode = state.printMode ||
-      (state.view === 'draw' && state.currentId ? 'notes' : state.view === 'ai' ? 'about' : 'slips');
+      (state.view === 'draw' && state.currentId ? 'notes' : state.view === 'ai' ? 'about' : state.view === 'qr' ? 'qr' : 'slips');
     state.printMode = null;
     var sheet = $('#print-sheet');
+    if (mode === 'qr') {
+      // One A4 page with the QR code, to stick up or hand round
+      sheet.replaceChildren(h('div', { class: 'print-qr' },
+        h('p', { class: 'print-qr-brand', text: 'Spoilt for Choice: scenarios' }),
+        h('img', { class: 'print-qr-code', src: $('#qr-code').getAttribute('src'), alt: '' }),
+        h('p', { class: 'print-qr-url', text: 'barnandbee.github.io/scenarios' })
+      ));
+      return;
+    }
     if (mode === 'about') {
       // Print the statement on its own, without page ids or the back button
       var copy = $('#about-content').cloneNode(true);
@@ -1090,6 +1099,8 @@
   function showView(view, moveFocus) {
     var changed = state.view !== view;
     state.view = view;
+    // The QR page fills the window below the top bar, with no footer
+    document.documentElement.classList.toggle('is-qr', view === 'qr');
     $$('.view').forEach(function (el) { el.hidden = el.dataset.view !== view; });
     $$('[data-view-link]').forEach(function (a) {
       if (a.dataset.viewLink === view) a.setAttribute('aria-current', 'page');
@@ -1150,6 +1161,8 @@
       if (state.deal.length) setHash(dealHash());
     } else if (hash === 'how-ai-was-used') {
       showView('ai', moveFocus);
+    } else if (hash.toLowerCase() === 'qr') {
+      showView('qr', moveFocus);
     } else if (hash === 'browse') {
       showView('browse', moveFocus);
     } else {

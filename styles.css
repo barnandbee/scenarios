@@ -1083,6 +1083,47 @@ main {
   line-height: 1.5;
 }
 
+/* ---------- QR code (#qr) ---------- */
+/* The code fills whatever space is left under the top bar, on any screen shape */
+
+.is-qr body { height: 100vh; height: 100dvh; min-height: 0; }
+.is-qr main { display: flex; flex-direction: column; min-height: 0; padding-bottom: 0; }
+.is-qr .site-footer { display: none; }
+.view-qr {
+  /* Address size: grows with the screen, but always fits on one line */
+  --qr-url-size: min(clamp(20px, 0.8rem + 1.6vw, 44px), (100vw - 2 * var(--gutter)) / 16.5);
+  --qr-gap: clamp(6px, 1.2vh, 16px);
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(10px, 2vh, 28px) 0 clamp(10px, 2.4vh, 32px);
+}
+.qr-stage {
+  flex: 1;
+  min-height: 0;
+  container-type: size;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--qr-gap);
+}
+.qr-code {
+  display: block;
+  /* As big as the space allows, leaving room for the address underneath */
+  width: min(100cqw, 100cqh - var(--qr-url-size) * 1.2 - var(--qr-gap));
+  height: auto;
+  border-radius: 3%;
+  background: #fff; /* scanners need dark on light, so it stays white in dark mode */
+}
+.qr-url {
+  font-family: var(--font-head);
+  font-size: var(--qr-url-size);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
 .noscript { padding: 24px var(--gutter); font-size: 20px; }
 
 /* ---------- Short screens, e.g. a 1280 x 720 projector ---------- */
@@ -1246,4 +1287,10 @@ main {
   .print-about .face-item { grid-template-columns: 45mm 1fr; }
   .print-about .about-refs { font-size: 10.5pt; gap: 1.5mm; }
   .print-about .about-refs a::after { content: " " attr(href); overflow-wrap: anywhere; }
+
+  /* QR code page */
+  .print-qr { page: notes; color: #000; text-align: center; padding-top: 12mm; }
+  .print-qr-brand { font-family: var(--font-title); font-size: 26pt; font-weight: 700; }
+  .print-qr-code { display: block; width: 150mm; height: 150mm; margin: 10mm auto; }
+  .print-qr-url { font-family: var(--font-head); font-size: 20pt; font-weight: 700; }
 }

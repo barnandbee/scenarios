@@ -3,10 +3,10 @@
    show up as soon as they are live. If the network is down or very slow, the
    last good copy is used instead, so a reload mid-session still works. */
 
-var CACHE = 'spoilt-for-choice-v4';
+var CACHE = 'spoilt-for-choice-v5';
 var CORE = [
   './', 'index.html', 'styles.css', 'app.js', 'scenarios.json',
-  'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'site.webmanifest',
+  'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'site.webmanifest', 'qr-code.png',
   'fonts/raleway-latin.woff2', 'fonts/raleway-latin-ext.woff2',
   'fonts/josefin-sans-latin.woff2', 'fonts/josefin-sans-latin-ext.woff2',
   // For downloading notes as a PDF, so it works without Wi-Fi too
