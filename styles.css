@@ -926,10 +926,97 @@ main {
 /* ---------- Footer ---------- */
 
 .site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 14px;
   padding: 20px var(--gutter) 24px;
   text-align: center;
   font-size: 16px;
 }
+.ai-link {
+  display: inline-grid;
+  place-items: center;
+  width: 42px; height: 42px;
+  border: 2px solid var(--teal);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--ink);
+}
+.ai-link svg { width: 24px; height: 24px; }
+.ai-link:hover { background: var(--teal-wash); border-color: var(--ink); }
+
+/* ---------- How AI was used ---------- */
+
+.about {
+  max-width: 860px;
+  margin: clamp(20px, 3vw, 44px) 0 clamp(8px, 2vw, 24px);
+  font-size: 19px;
+  line-height: 1.6;
+}
+.about-kicker {
+  margin-bottom: 8px;
+  font-family: var(--font-head);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.about-title { font-size: clamp(30px, 1.1rem + 2.2vw, 50px); margin-bottom: 18px; }
+.about-lead { font-size: clamp(20px, 0.9rem + 0.5vw, 23px); }
+.about h2 { font-size: clamp(22px, 1rem + 0.6vw, 28px); margin: 1.6em 0 0.4em; }
+.about p + p { margin-top: 0.8em; }
+.about-back { margin-top: 2em; }
+
+.bookend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin: 28px 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.bookend-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  border: 2px solid var(--yellow);
+  border-radius: var(--radius);
+  background: var(--yellow-wash);
+  text-align: center;
+}
+.bookend-ai { border-color: var(--teal); background: var(--teal-wash); }
+.bookend-label { font-family: var(--font-head); font-size: 19px; font-weight: 700; line-height: 1.25; }
+.bookend-detail { font-size: 17px; line-height: 1.35; }
+/* Chevron between steps */
+.bookend-step + .bookend-step::before {
+  content: "";
+  position: absolute;
+  left: -21px; top: 50%;
+  width: 12px; height: 12px;
+  border: solid var(--ink);
+  border-width: 3px 3px 0 0;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.face-list { display: grid; gap: 12px; margin: 16px 0 24px; padding: 0; list-style: none; }
+.face-item {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 4px 20px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.face-name { grid-row: span 2; font-size: 19px; line-height: 1.3; }
+.face-cica { font-size: 17px; line-height: 1.45; }
+.face-here { font-size: 18px; line-height: 1.5; }
+.about .face-item p + p { margin-top: 2px; }
+.face-here::before { content: "In this tool: "; font-weight: 700; }
 
 .noscript { padding: 24px var(--gutter); font-size: 20px; }
 
@@ -980,6 +1067,10 @@ main {
   .notes-actions { flex-direction: column-reverse; }
   .name-field { max-width: none; }
   .empty-actions .btn { flex: 1 1 100%; }
+  .bookend { grid-template-columns: 1fr; gap: 26px; }
+  .bookend-step + .bookend-step::before { left: 50%; top: -19px; transform: translateX(-50%) rotate(135deg); }
+  .face-item { grid-template-columns: 1fr; }
+  .face-name { grid-row: auto; }
 }
 
 @media (max-width: 420px) {
@@ -1067,4 +1158,20 @@ main {
   .print-notes-q h3 { font-family: var(--font-body); font-size: 12pt; margin-bottom: 2mm; }
   .print-notes-q p { white-space: pre-wrap; min-height: 18mm; }
   .print-notes-foot { margin-top: 8mm; font-size: 9pt; }
+
+  /* The "How AI was used" statement */
+  .print-about .about { max-width: none; margin: 0; font-size: 11.5pt; line-height: 1.5; }
+  .print-about * { color: #000 !important; background: none !important; }
+  .print-about .about-title { font-size: 22pt; margin-bottom: 4mm; }
+  .print-about .about-lead { font-size: 12.5pt; }
+  .print-about h2 { font-size: 14pt; margin: 6mm 0 2mm; break-after: avoid; }
+  .print-about .bookend { gap: 8mm; margin: 5mm 0; }
+  .print-about .bookend-step,
+  .print-about .face-item { border: 0.3mm solid #000; border-radius: 2mm; padding: 3mm; break-inside: avoid; }
+  .print-about .bookend-step + .bookend-step::before { border-color: #000; left: -6mm; }
+  .print-about .bookend-label { font-size: 12pt; }
+  .print-about .bookend-detail,
+  .print-about .face-cica,
+  .print-about .face-here { font-size: 11pt; }
+  .print-about .face-item { grid-template-columns: 45mm 1fr; }
 }

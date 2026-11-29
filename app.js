@@ -1025,9 +1025,20 @@
 
   function buildPrintSheet() {
     if (!state.loaded) return;
-    var mode = state.printMode || (state.view === 'draw' && state.currentId ? 'notes' : 'slips');
+    var mode = state.printMode ||
+      (state.view === 'draw' && state.currentId ? 'notes' : state.view === 'ai' ? 'about' : 'slips');
     state.printMode = null;
     var sheet = $('#print-sheet');
+    if (mode === 'about') {
+      // Print the statement on its own, without page ids or the back button
+      var copy = $('#about-content').cloneNode(true);
+      copy.removeAttribute('id');
+      $$('[id]', copy).forEach(function (el) { el.removeAttribute('id'); });
+      var back = $('.about-back', copy);
+      if (back) back.parentNode.removeChild(back);
+      sheet.replaceChildren(h('div', { class: 'print-notes print-about' }, copy));
+      return;
+    }
     if (mode === 'notes') {
       sheet.replaceChildren(notesSheet());
       return;
@@ -1137,6 +1148,8 @@
     } else if (hash === 'groups') {
       showView('groups', moveFocus);
       if (state.deal.length) setHash(dealHash());
+    } else if (hash === 'how-ai-was-used') {
+      showView('ai', moveFocus);
     } else if (hash === 'browse') {
       showView('browse', moveFocus);
     } else {

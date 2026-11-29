@@ -50,6 +50,10 @@ The **timer** sits in the top bar and turns yellow with 1 minute left. There's n
 
 Once the page has loaded it doesn't need the network, including for the PDF. Fonts and the PDF library are stored in this repo, and a service worker (`sw.js`) keeps a copy of the site, so reloading offline works on any device that has opened the page once before.
 
+### How AI was used to make this tool
+
+The robot icon in the footer opens a statement on how AI was used to build the tool, at `#how-ai-was-used` (https://barnandbee.github.io/scenarios/#how-ai-was-used). It covers the human-led "bookend" approach, what Claude Code did, review, fictional scenarios, privacy, and how the approach lines up with the FACE framework and the CICA Professional Standards (2026). Printing from that page prints the statement. To change the wording, edit the `view-ai` section in `index.html`.
+
 ## Editing the scenarios
 
 `scenarios.json` is a list of scenarios. Each one looks like this:
