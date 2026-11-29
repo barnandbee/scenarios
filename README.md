@@ -22,6 +22,10 @@ It's plain HTML, CSS and JavaScript with no build step. The scenarios live in `s
 
 Everyone in a group can do this on their own device at the same time. Nothing is sent anywhere: scenarios, notes and names stay in that browser until the person clears them.
 
+### Dark mode
+
+The page follows the device's light or dark setting. The **Dark mode** button in the top bar (a moon, or a sun while dark) switches between them, and the device remembers the choice. Printed slips and the notes PDF always use the light colours. On small phones the full screen button is left out of the top bar to make room.
+
 ### Add your own scenario
 
 **Add your own** opens a short form (title, setting, scenario text) that reminds people to remove or change anything identifying. The scenario then works like any other, with notes and a PDF. Own scenarios:

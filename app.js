@@ -1250,6 +1250,57 @@
     $('#fullscreen-btn').title = (on ? 'Exit full screen' : 'Full screen') + ' (F)';
   }
 
+  // ---------- Light and dark ----------
+  // The page follows the device's setting. The switch saves a choice only when it
+  // differs from the device, so switching back means "follow the device" again.
+
+  var THEME_KEY = 'spoilt-for-choice:theme';
+  var HEADER_COLOURS = { light: '#495968', dark: '#34404B' };
+  var darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function deviceTheme() { return darkQuery && darkQuery.matches ? 'dark' : 'light'; }
+  function chosenTheme() {
+    var t = document.documentElement.getAttribute('data-theme');
+    return t === 'light' || t === 'dark' ? t : null;
+  }
+  function currentTheme() { return chosenTheme() || deviceTheme(); }
+
+  function renderTheme() {
+    var dark = currentTheme() === 'dark';
+    var chosen = chosenTheme();
+    document.documentElement.classList.toggle('is-dark', dark);
+    var btn = $('#theme-btn');
+    btn.setAttribute('aria-pressed', String(dark));
+    btn.title = dark ? 'Dark mode is on' : 'Dark mode is off';
+    // Phone browser bar colour: matches the header
+    $$('meta[name="theme-color"]').forEach(function (meta) {
+      var forDark = /dark/.test(meta.getAttribute('media') || '');
+      meta.setAttribute('content', HEADER_COLOURS[chosen || (forDark ? 'dark' : 'light')]);
+    });
+  }
+
+  function toggleTheme() {
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    var root = document.documentElement;
+    try {
+      if (next === deviceTheme()) localStorage.removeItem(THEME_KEY);
+      else localStorage.setItem(THEME_KEY, next);
+    } catch (e) { /* not saved: still switches for this visit */ }
+    if (next === deviceTheme()) root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', next);
+    renderTheme();
+  }
+
+  function initTheme() {
+    $('#theme-btn').addEventListener('click', toggleTheme);
+    if (darkQuery) {
+      var onDeviceChange = function () { renderTheme(); };
+      if (darkQuery.addEventListener) darkQuery.addEventListener('change', onDeviceChange);
+      else if (darkQuery.addListener) darkQuery.addListener(onDeviceChange);
+    }
+    renderTheme();
+  }
+
   // ---------- Keyboard ----------
 
   function onKeydown(e) {
@@ -1321,6 +1372,8 @@
     $('#timer-toggle').addEventListener('click', toggleTimer);
     $('#timer-reset').addEventListener('click', resetTimer);
     renderTimer();
+
+    initTheme();
 
     var fsBtn = $('#fullscreen-btn');
     if (fullscreenEnabled()) {
