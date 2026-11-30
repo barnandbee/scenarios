@@ -1026,7 +1026,9 @@
   function buildPrintSheet() {
     if (!state.loaded) return;
     var mode = state.printMode ||
-      (state.view === 'draw' && state.currentId ? 'notes' : state.view === 'ai' ? 'about' : state.view === 'qr' ? 'qr' : 'slips');
+      (state.view === 'draw' && state.currentId ? 'notes'
+        : state.view === 'ai' || state.view === 'slides' ? 'about'
+        : state.view === 'qr' ? 'qr' : 'slips');
     state.printMode = null;
     var sheet = $('#print-sheet');
     if (mode === 'qr') {
@@ -1039,8 +1041,8 @@
       return;
     }
     if (mode === 'about') {
-      // Print the statement on its own, without page ids or the back button
-      var copy = $('#about-content').cloneNode(true);
+      // Print the statement (or the slides page) on its own, without page ids or the back button
+      var copy = $(state.view === 'slides' ? '#slides-content' : '#about-content').cloneNode(true);
       copy.removeAttribute('id');
       $$('[id]', copy).forEach(function (el) { el.removeAttribute('id'); });
       var back = $('.about-back', copy);
@@ -1161,6 +1163,8 @@
       if (state.deal.length) setHash(dealHash());
     } else if (hash === 'how-ai-was-used') {
       showView('ai', moveFocus);
+    } else if (hash === 'slides') {
+      showView('slides', moveFocus);
     } else if (hash.toLowerCase() === 'qr') {
       showView('qr', moveFocus);
     } else if (hash === 'browse') {

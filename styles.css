@@ -1083,6 +1083,18 @@ main {
   line-height: 1.5;
 }
 
+/* ---------- Slides (#slides) ---------- */
+
+.about p.slides-open {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 1.4em;
+}
+.slides-meta { font-size: 17px; }
+.print-only { display: none; }
+
 /* ---------- QR code (#qr) ---------- */
 /* The code fills whatever space is left under the top bar, on any screen shape */
 
@@ -1287,6 +1299,8 @@ main {
   .print-about .face-item { grid-template-columns: 45mm 1fr; }
   .print-about .about-refs { font-size: 10.5pt; gap: 1.5mm; }
   .print-about .about-refs a::after { content: " " attr(href); overflow-wrap: anywhere; }
+  .print-about .print-only { display: block; overflow-wrap: anywhere; }
+  .print-about .slides-open svg { display: none; }
 
   /* QR code page */
   .print-qr { page: notes; color: #000; text-align: center; padding-top: 12mm; }

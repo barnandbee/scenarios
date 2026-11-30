@@ -102,6 +102,10 @@ git push
 
 GitHub Pages usually takes a minute or two to go live after each push. If the old version still shows after that, do a hard refresh (Ctrl+Shift+R, or Cmd+Shift+R on a Mac). GitHub can cache files for up to 10 minutes.
 
+## Slides
+
+The **Slides** link in the footer opens `#slides` (https://barnandbee.github.io/scenarios/#slides). That page links to the slides from the session at the 2026 NAGCAS National Conference on 30 November 2026, with a copyright note (© 2026 Barnaby Mollett) and ways to get in touch about using them. The PDF is `slides/spoilt-for-choice-nagcas-2026.pdf`. To update it, replace that file and keep the same name. The slides aren't kept for offline use, so they don't take up 4 MB on every device that opens the site.
+
 ## QR code for the session (for the facilitator)
 
 Open https://barnandbee.github.io/scenarios/#qr to show a QR code that fills the screen under the top bar, with the web address underneath for anyone who can't scan. It isn't in the nav, and the timer and full screen (<kbd>F</kbd>) still work. Printing from that page gives a single A4 sheet with the code. The image is `qr-code.png`; to change it, replace that file with a square PNG that has a white border.
@@ -142,6 +146,7 @@ Then open http://localhost:8000.
 | `scenarios.json` | The scenarios |
 | `sw.js` | Offline copy of the site |
 | `qr-code.png` | The QR code shown at `#qr` (links to the live site) |
+| `slides/spoilt-for-choice-nagcas-2026.pdf` | Slides from the NAGCAS 2026 session, linked from `#slides` (© 2026 Barnaby Mollett) |
 | `favicon.svg`, `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest` | Icons for browser tabs, bookmarks and phone home screens |
 | `fonts/` | Raleway (title, headings, buttons) and Josefin Sans (text) from Google Fonts, under the SIL Open Font License (licence files included). `fonts/pdf/` holds copies prepared for the PDF. |
 | `vendor/jspdf.umd.min.js` | jsPDF 4.2.1, used to make the PDF (MIT licence, in `vendor/jspdf-LICENSE.txt`) |

@@ -3,7 +3,7 @@
    show up as soon as they are live. If the network is down or very slow, the
    last good copy is used instead, so a reload mid-session still works. */
 
-var CACHE = 'spoilt-for-choice-v5';
+var CACHE = 'spoilt-for-choice-v6';
 var CORE = [
   './', 'index.html', 'styles.css', 'app.js', 'scenarios.json',
   'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'site.webmanifest', 'qr-code.png',
@@ -39,6 +39,9 @@ self.addEventListener('fetch', function (event) {
   if (request.method !== 'GET') return;
   var url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  // The conference slides are a large PDF: leave them to the browser rather than
+  // keeping a copy on every device that opens the site.
+  if (url.pathname.indexOf('/slides/') !== -1) return;
   // Fonts and the PDF library never change, so serve them from the cache when we have them.
   var fixed = url.pathname.indexOf('/fonts/') !== -1 || url.pathname.indexOf('/vendor/') !== -1;
   event.respondWith(fixed ? cacheFirst(request) : networkFirst(request));
