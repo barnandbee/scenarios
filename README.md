@@ -106,6 +106,8 @@ GitHub Pages usually takes a minute or two to go live after each push. If the ol
 
 The **Slides** link in the footer opens `#slides` (https://barnandbee.github.io/scenarios/#slides). That page links to the slides from the session at the 2026 NAGCAS National Conference on 30 November 2026, with a copyright note (© 2026 Barnaby Mollett) and ways to get in touch about using them. The PDF is `slides/spoilt-for-choice-nagcas-2026.pdf`. To update it, replace that file and keep the same name. The slides aren't kept for offline use, so they don't take up 4 MB on every device that opens the site.
 
+A short note at the top of **Draw**, **Browse all** and **Groups** says the scenarios come from the conference session and links to the Slides page for context and related research. To change the wording, edit the `context-note` paragraph near the top of `<main>` in `index.html`.
+
 ## QR code for the session (for the facilitator)
 
 Open https://barnandbee.github.io/scenarios/#qr to show a QR code that fills the screen under the top bar, with the web address underneath for anyone who can't scan. It isn't in the nav, and the timer and full screen (<kbd>F</kbd>) still work. Printing from that page gives a single A4 sheet with the code. The image is `qr-code.png`; to change it, replace that file with a square PNG that has a white border.

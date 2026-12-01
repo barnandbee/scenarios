@@ -358,6 +358,22 @@ main {
 
 .view-title { font-size: clamp(24px, 1rem + 1vw, 36px); }
 
+/* Context note at the top of Draw, Browse all and Groups */
+.context-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: clamp(12px, 1.6vw, 20px) 0 0;
+  padding: 9px 16px;
+  border-radius: 10px;
+  border-left: 4px solid var(--teal);
+  background: var(--teal-wash);
+  font-size: 17px;
+  line-height: 1.45;
+}
+.context-note .icon { flex: none; width: 20px; height: 20px; margin-top: 2px; }
+.context-note a { font-weight: 700; }
+
 .hint { font-size: 17px; }
 @media (hover: none) { .hint { display: none; } }
 

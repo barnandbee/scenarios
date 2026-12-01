@@ -3,7 +3,7 @@
    show up as soon as they are live. If the network is down or very slow, the
    last good copy is used instead, so a reload mid-session still works. */
 
-var CACHE = 'spoilt-for-choice-v6';
+var CACHE = 'spoilt-for-choice-v7';
 var CORE = [
   './', 'index.html', 'styles.css', 'app.js', 'scenarios.json',
   'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'site.webmanifest', 'qr-code.png',

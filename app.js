@@ -1104,6 +1104,7 @@
     // The QR page fills the window below the top bar, with no footer
     document.documentElement.classList.toggle('is-qr', view === 'qr');
     $$('.view').forEach(function (el) { el.hidden = el.dataset.view !== view; });
+    $('#context-note').hidden = ['draw', 'browse', 'groups'].indexOf(view) === -1;
     $$('[data-view-link]').forEach(function (a) {
       if (a.dataset.viewLink === view) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
