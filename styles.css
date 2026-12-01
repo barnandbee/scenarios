@@ -361,18 +361,44 @@ main {
 /* Context note at the top of Draw, Browse all and Groups */
 .context-note {
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
+  align-items: stretch;
   margin: clamp(12px, 1.6vw, 20px) 0 0;
-  padding: 9px 16px;
   border-radius: 10px;
-  border-left: 4px solid var(--teal);
   background: var(--teal-wash);
   font-size: 17px;
   line-height: 1.45;
+  overflow: hidden;
 }
-.context-note .icon { flex: none; width: 20px; height: 20px; margin-top: 2px; }
+/* Teal block arrow pointing into the note, with the slides icon on it */
+.context-note-mark {
+  --point: 18px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  width: 66px;
+  padding-left: 16px;
+  background: var(--teal);
+  color: var(--ink-deep); /* same in both themes: 5:1 on teal */
+  clip-path: polygon(0 0, calc(100% - var(--point)) 0, 100% 50%, calc(100% - var(--point)) 100%, 0 100%);
+}
+.context-note-mark .icon { width: 26px; height: 26px; }
+.context-note-text { align-self: center; padding: 10px 18px 10px 12px; }
 .context-note a { font-weight: 700; }
+/* Phones: the note runs to several lines, so the arrow becomes a tag in the
+   top corner and the text wraps underneath it */
+@media (max-width: 640px) {
+  .context-note { display: block; padding: 10px 16px 12px; }
+  .context-note-mark {
+    --point: 15px;
+    float: left;
+    width: 56px;
+    height: 50px;
+    margin: -10px 12px 4px -16px;
+    padding-left: 14px;
+  }
+  .context-note-mark .icon { width: 24px; height: 24px; }
+  .context-note-text { padding: 0; }
+}
 
 .hint { font-size: 17px; }
 @media (hover: none) { .hint { display: none; } }
