@@ -1393,6 +1393,15 @@
 
     initTheme();
 
+    // Remember whether the note at the top is minimised (read back by the inline script after it)
+    var contextNote = $('#context-note');
+    contextNote.addEventListener('toggle', function () {
+      try {
+        if (contextNote.open) localStorage.removeItem('spoilt-for-choice:note');
+        else localStorage.setItem('spoilt-for-choice:note', 'closed');
+      } catch (e) { /* storage blocked: the note just opens again next time */ }
+    });
+
     var fsBtn = $('#fullscreen-btn');
     if (fullscreenEnabled()) {
       fsBtn.addEventListener('click', toggleFullscreen);

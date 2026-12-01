@@ -359,20 +359,32 @@ main {
 .view-title { font-size: clamp(24px, 1rem + 1vw, 36px); }
 
 /* Context note at the top of Draw, Browse all and Groups */
+/* A <details> element, so it can be minimised like an accordion */
 .context-note {
-  display: flex;
-  align-items: stretch;
+  position: relative;
   margin: clamp(12px, 1.6vw, 20px) 0 0;
+  padding-left: 66px; /* room for the arrow */
   border-radius: 10px;
   background: var(--teal-wash);
   font-size: 17px;
   line-height: 1.45;
   overflow: hidden;
 }
-/* Teal block arrow pointing into the note, with the slides icon on it */
+.context-note-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 18px 9px 12px;
+  list-style: none;
+  cursor: pointer;
+}
+.context-note-head::-webkit-details-marker { display: none; }
+/* Teal block arrow pointing into the note, with the slides icon on it.
+   It runs the full height of the note, open or minimised. */
 .context-note-mark {
   --point: 18px;
-  flex: none;
+  position: absolute;
+  inset: 0 auto 0 0;
   display: flex;
   align-items: center;
   width: 66px;
@@ -382,22 +394,56 @@ main {
   clip-path: polygon(0 0, calc(100% - var(--point)) 0, 100% 50%, calc(100% - var(--point)) 100%, 0 100%);
 }
 .context-note-mark .icon { width: 26px; height: 26px; }
-.context-note-text { align-self: center; padding: 10px 18px 10px 12px; }
+.context-note-title {
+  flex: 1;
+  font-family: var(--font-head);
+  font-weight: 700;
+}
+.context-note-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.context-note-toggle .icon { width: 18px; height: 18px; transition: transform 0.2s ease; }
+.context-note:not([open]) .context-note-toggle .icon { transform: rotate(180deg); }
+.context-note[open] .when-closed,
+.context-note:not([open]) .when-open { display: none; }
+.context-note-head:hover .context-note-toggle { text-decoration: underline; text-decoration-color: var(--teal); text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+.context-note-text { margin: 0; padding: 0 18px 11px 12px; }
 .context-note a { font-weight: 700; }
-/* Phones: the note runs to several lines, so the arrow becomes a tag in the
-   top corner and the text wraps underneath it */
+/* Focus ring around the whole note (inside it where :has isn't supported) */
+.context-note-head:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; border-radius: 10px; }
+@supports selector(:has(*)) {
+  .context-note-head:focus-visible { outline: none; }
+  .context-note:has(> .context-note-head:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+}
+/* Open and close smoothly where the browser can animate to auto height */
+.context-note { interpolate-size: allow-keywords; }
+.context-note::details-content {
+  height: 0;
+  overflow: hidden;
+  transition: height 0.25s ease, content-visibility 0.25s allow-discrete;
+}
+.context-note[open]::details-content { height: auto; }
+/* Phones: the note runs to several lines, so the arrow becomes a tag at the
+   start of the heading row and the text runs full width underneath */
 @media (max-width: 640px) {
-  .context-note { display: block; padding: 10px 16px 12px; }
+  .context-note { padding-left: 0; }
+  .context-note-head { padding: 0 16px 0 0; }
   .context-note-mark {
     --point: 15px;
-    float: left;
+    position: static;
+    flex: none;
+    align-self: stretch; /* matches the row if the heading wraps on very small phones */
     width: 56px;
-    height: 50px;
-    margin: -10px 12px 4px -16px;
+    min-height: 46px;
     padding-left: 14px;
   }
   .context-note-mark .icon { width: 24px; height: 24px; }
-  .context-note-text { padding: 0; }
+  .context-note-text { padding: 2px 16px 12px; }
 }
 
 .hint { font-size: 17px; }

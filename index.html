@@ -67,10 +67,18 @@
   <main id="main" tabindex="-1">
 
     <!-- Context for anyone arriving after the session (shown on Draw, Browse all and Groups) -->
-    <p class="context-note" id="context-note">
-      <span class="context-note-mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><path d="M3.5 5h17M5 5v10h14V5M12 15v3.5M8.5 21l3.5-2.5 3.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <span class="context-note-text">These scenarios come from my <em>Spoilt for Choice</em> session at the 2026 NAGCAS National Conference on 30 November 2026. <a href="#slides">The slides</a> give the context, along with related research and ideas. You can also read <a href="#how-ai-was-used">how I made this tool</a>, using AI critically to put my experience and knowledge into an interactive format.</span>
-    </p>
+    <details class="context-note" id="context-note" open>
+      <summary class="context-note-head">
+        <span class="context-note-mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><path d="M3.5 5h17M5 5v10h14V5M12 15v3.5M8.5 21l3.5-2.5 3.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="context-note-title">About these scenarios</span>
+        <span class="context-note-toggle"><span class="when-open">Hide</span><span class="when-closed">Show</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </summary>
+      <p class="context-note-text">These scenarios come from my <em>Spoilt for Choice</em> session at the 2026 NAGCAS National Conference on 30 November 2026. <a href="#slides">The slides</a> give the context, along with related research and ideas. You can also read <a href="#how-ai-was-used">how I made this tool</a>, using AI critically to put my experience and knowledge into an interactive format.</p>
+    </details>
+    <script>
+      // Keep the note minimised on devices where someone minimised it (app.js saves the choice)
+      try { if (localStorage.getItem('spoilt-for-choice:note') === 'closed') document.getElementById('context-note').open = false; } catch (e) {}
+    </script>
 
     <!-- Draw view -->
     <section class="view" id="view-draw" data-view="draw" aria-labelledby="draw-heading">
